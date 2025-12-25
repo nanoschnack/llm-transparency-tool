@@ -1,2 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm_transparency_tool"
+version = "0.1"
+requires-python = ">=3.12"
+dependencies = [
+  "datasets",
+  "einops",
+  "fancy_einsum",
+  "jaxtyping==0.2.25",
+  "networkx",
+  "plotly",
+  "pyinstrument",
+  "setuptools",
+  "streamlit",
+  "streamlit_extras",
+  "tokenizers",
+  "torch",
+  "transformer_lens",
+  "transformers",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
 [tool.black]
 line-length = 120

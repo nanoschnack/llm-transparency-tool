@@ -16,6 +16,11 @@ import llm_transparency_tool.routes.graph
 from llm_transparency_tool.models.tlens_model import TransformerLensTransparentLlm
 from llm_transparency_tool.models.transparent_llm import TransparentLlm
 
+try:
+    from model.transparent_llm_adapter import NanoSchnackTransparentLlm
+except Exception:
+    NanoSchnackTransparentLlm = None
+
 GPU = "gpu"
 CPU = "cpu"
 
@@ -41,7 +46,8 @@ def load_dataset(filename) -> List[str]:
 
 @st.cache_resource(
     hash_funcs={
-        TransformerLensTransparentLlm: id
+        TransformerLensTransparentLlm: id,
+        **({NanoSchnackTransparentLlm: id} if NanoSchnackTransparentLlm is not None else {}),
     }
 )
 def load_model(
@@ -59,6 +65,17 @@ def load_model(
 
     causal_lm = None
     tokenizer = None
+
+    if model_name == "nanoschnack":
+        if NanoSchnackTransparentLlm is None:
+            raise RuntimeError("NanoSchnack adapter not available on PYTHONPATH")
+        if _model_path is None:
+            raise RuntimeError("NanoSchnack requires a checkpoint path in config models")
+        return NanoSchnackTransparentLlm(
+            checkpoint_path=_model_path,
+            device=_device,
+            dtype=_dtype,
+        )
 
     tl_lm = TransformerLensTransparentLlm(
         model_name=model_name,
@@ -104,7 +121,8 @@ def run_model_with_session_caching(
 
 @st.cache_resource(
     hash_funcs={
-        TransformerLensTransparentLlm: id
+        TransformerLensTransparentLlm: id,
+        **({NanoSchnackTransparentLlm: id} if NanoSchnackTransparentLlm is not None else {}),
     }
 )
 def get_contribution_graph(

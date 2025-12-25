@@ -38,13 +38,18 @@ docker run --rm -p 7860:7860 llm_transparency_tool
 git clone git@github.com:facebookresearch/llm-transparency-tool.git
 cd llm-transparency-tool
 
-# install the necessary packages
-conda env create --name llmtt -f env.yaml
-# install the `llm_transparency_tool` package
-pip install -e .
+# create a venv and install Python deps via uv
+uv venv
+source .venv/bin/activate
+# for CUDA 11.8 builds of torch
+uv sync --index-url https://download.pytorch.org/whl/cu118
+# for CPU-only, use: uv sync
+
+# install the `llm_transparency_tool` package (editable)
+uv pip install -e .
 
 # now, we need to build the frontend
-# don't worry, even `yarn` comes preinstalled by `env.yaml`
+# install node/yarn separately (e.g., via corepack or your OS package manager)
 cd llm_transparency_tool/components/frontend
 yarn install
 yarn build

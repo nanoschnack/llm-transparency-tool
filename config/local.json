@@ -3,6 +3,7 @@
     "preloaded_dataset_filename": "sample_input.txt",
     "debug": true,
     "models": {
+        "nanoschnack": "/Users/sts/Quellen/nanoschnack/checkpoints/latest.pt",
         "": null,
 
         "meta-llama/Meta-Llama-3-8B": null,
@@ -51,6 +52,6 @@
         "facebook/opt-13b": null,
         "facebook/opt-30b": null
     },
-    "default_model": "",
+    "default_model": "nanoschnack",
     "demo_mode": false
 }
